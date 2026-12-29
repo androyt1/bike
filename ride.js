@@ -3,11 +3,13 @@ const section=document.querySelector('.ride'),video=section.querySelector('video
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){
   section.classList.add('still');video.controls=true;video.preload='none';video.src='ride.mp4';return;
 }
+if(window.quality.saving){section.classList.add('still');return}
+const source=window.quality.low||innerWidth<700?'ride-small.mp4':'ride.mp4';
 let loaded=false,visible=false,shown=0;
-const useDirect=()=>{video.src='ride.mp4'};
+const useDirect=()=>{video.src=source};
 function load(){
   if(loaded)return;loaded=true;
-  fetch('ride.mp4').then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()})
+  fetch(source).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()})
     .then(blob=>{video.src=URL.createObjectURL(blob)}).catch(useDirect);
 }
 video.addEventListener('loadeddata',()=>{const unlock=video.play();if(unlock)unlock.then(()=>video.pause()).catch(()=>{})},{once:true});

@@ -35,8 +35,8 @@ body::after{display:block;inset:-10rem;z-index:5;opacity:.13;animation:grain .8s
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
 .ride{height:320vh}
 .ride-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.ride video{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.9)}
-.ride-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(3,5,9,.7),transparent 25%,transparent 50%,rgba(3,5,9,.92))}
+.ride video{width:100%;height:100%;object-fit:cover}
+.ride-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(3,5,9,.75),rgba(3,5,9,.28) 25%,rgba(3,5,9,.28) 50%,rgba(3,5,9,.94))}
 .ride-text{position:absolute;left:6vw;right:6vw;bottom:8vh;z-index:1}
 .ride-text small{color:var(--soft)}
 .ride-text a{color:inherit}
@@ -45,3 +45,5 @@ body::after{display:block;inset:-10rem;z-index:5;opacity:.13;animation:grain .8s
 .still .ride-pin::after{display:none}
 .still .ride-text{position:static;padding:1.5rem}
 .still video{height:auto}
+.more .block{content-visibility:auto;contain-intrinsic-size:auto 40rem}
+html.lite body::after{animation:none;inset:0}

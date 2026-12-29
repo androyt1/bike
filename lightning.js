@@ -30,7 +30,7 @@ function draw(fade){
   const sky=g.createRadialGradient(x,0,0,x,0,canvas.height);
   sky.addColorStop(0,`rgba(140,175,255,${.3*fade})`);sky.addColorStop(1,'rgba(140,175,255,0)');
   g.fillStyle=sky;g.fillRect(0,0,canvas.width,canvas.height);
-  g.shadowColor='#6f9bff';g.shadowBlur=24;g.lineJoin='round';
+  g.shadowColor='#6f9bff';g.shadowBlur=window.quality.low?0:24;g.lineJoin='round';
   g.strokeStyle=`rgba(232,240,255,${fade})`;
   bolts.forEach(({points,width})=>{
     g.lineWidth=width;g.beginPath();
